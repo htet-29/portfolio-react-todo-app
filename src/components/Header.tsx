@@ -1,6 +1,10 @@
 import { Calendar } from 'lucide-react';
 
-const Header = () => {
+interface HeaderProps {
+  stats: { total: number; active: number; completed: number };
+}
+
+const Header = ({ stats }: HeaderProps) => {
   return (
     <header className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <div>
@@ -16,10 +20,10 @@ const Header = () => {
       </div>
       <div className="flex gap-2">
         <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
-          0 Pending
+          {stats.active} Pending
         </div>
         <div className="rounded-full border border-green-100 bg-green-50 px-3 py-1 text-xs font-semibold text-green-600 shadow-sm">
-          0 Done
+          {stats.completed} Done
         </div>
       </div>
     </header>
